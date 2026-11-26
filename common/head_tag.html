@@ -367,10 +367,9 @@
     // in yoDEV-Homepage-NEW src/i18n/locales/{en,es,pt}.json. When the homepage
     // copy changes, re-copy it here — do not paraphrase.
     //
-    //   hookPre/hookAccent/hookPost  home.hero.hookPre / hookAccent / hookPost
-    //   titleA/plus/titleB           home.hero.titleA / plus / titleB
+    //   hookPre / hookAccent         home.hero.headlinePre / headlineAccent (hookPost is empty) — YOD-869
     //   heroSub                      home.hero.subtitle
-    //   planLine1 / planLine2        home.hero.planLine1 / planLine2
+    //   planLine1 / planLine2        home.hero.planLine / planLineSoft (without its leading "· ")
     //   mailBadge / mailCta          home.mailPill.badge / cta — YOD-869
     //   mailTitle / mailLine         home.mail.title / subtitle — YOD-869
     //   wpLead / wpWords / wpSub     home.workplace.marqueeTitleLead / marqueeWords / marqueeSub
@@ -385,15 +384,12 @@
     //   paymentNote                  footer.paymentDisclaimer (what the "*" refers to)
     var SPLASH_HOME = {
       "en": {
-        "hookPre": "Where ",
-        "hookAccent": "Iberoamerican developers",
-        "hookPost": " build for the world",
-        "titleA": "yoDEV Workplace",
-        "plus": "+",
-        "titleB": "yoDEV worX",
-        "heroSub": "Built for inspired devs and businesses who deliver.",
-        "planLine1": "Two Apps · One Plan · Free",
-        "planLine2": "Everything Included",
+        "hookPre": "Build software ",
+        "hookAccent": "with structure",
+        "hookPost": "",
+        "heroSub": "Docs, AI and contracts with milestones in one place, for developers and companies across Iberoamerica. Free, with everything included.",
+        "planLine1": "Free · Everything included",
+        "planLine2": "no credit card",
         "mailBadge": "New",
         "mailName": "yoDEV Mail",
         "mailTitle": "Your @yodev.dev address, inside Workplace.",
@@ -475,15 +471,12 @@
         "paymentNote": "*worX integrates with Wise for payment settlements. worX is not a party to any contract, engagement, or financial arrangement between users."
       },
       "es": {
-        "hookPre": "Donde ",
-        "hookAccent": "Iberoamérica",
-        "hookPost": " desarrolla para el mundo",
-        "titleA": "yoDEV Workplace",
-        "plus": "+",
-        "titleB": "yoDEV worX",
-        "heroSub": "Creado para devs y empresas que inspiran y entregan.",
-        "planLine1": "Dos apps · Un plan · Gratis",
-        "planLine2": "Todo incluido",
+        "hookPre": "Construye software ",
+        "hookAccent": "con estructura",
+        "hookPost": "",
+        "heroSub": "Documentos, IA y contratos con hitos en un solo lugar, para devs y empresas de Iberoamérica. Gratis y con todo incluido.",
+        "planLine1": "Gratis · Todo incluido",
+        "planLine2": "sin tarjeta de crédito",
         "mailBadge": "Nuevo",
         "mailName": "yoDEV Mail",
         "mailTitle": "Tu dirección @yodev.dev, dentro de Workplace.",
@@ -565,15 +558,12 @@
         "paymentNote": "*worX se integra con Wise para las liquidaciones de pago. worX no es parte de ningún contrato, encargo ni acuerdo financiero entre usuarios."
       },
       "pt": {
-        "hookPre": "Onde a ",
-        "hookAccent": "Ibero-América",
-        "hookPost": " desenvolve para o mundo",
-        "titleA": "yoDEV Workplace",
-        "plus": "+",
-        "titleB": "yoDEV worX",
-        "heroSub": "Criado para devs e empresas inspirados que entregam resultados.",
-        "planLine1": "Dois apps · Um plano · Grátis",
-        "planLine2": "Tudo incluído",
+        "hookPre": "Construa software ",
+        "hookAccent": "com estrutura",
+        "hookPost": "",
+        "heroSub": "Documentos, IA e contratos com marcos num só lugar, para devs e empresas da Ibero-América. Grátis e com tudo incluído.",
+        "planLine1": "Grátis · Tudo incluído",
+        "planLine2": "sem cartão de crédito",
         "mailBadge": "Novo",
         "mailName": "yoDEV Mail",
         "mailTitle": "Seu endereço @yodev.dev, dentro do Workplace.",
@@ -812,11 +802,7 @@
       h.appendChild(hook);
       hero.appendChild(h);
 
-      var products = el("p", "products");
-      products.appendChild(document.createTextNode(home.titleA + " "));
-      products.appendChild(el("span", "plus", home.plus));
-      products.appendChild(document.createTextNode(" " + home.titleB));
-      hero.appendChild(products);
+      // YOD-869: the homepage hero no longer has the "yoDEV Workplace + yoDEV worX" line.
 
       hero.appendChild(el("p", "sub", home.heroSub));
       // Same two lines as the homepage hero (Greg, 2026-09-23).
