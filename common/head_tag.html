@@ -62,6 +62,13 @@
 
     var COPY = {
       en: {
+        // YOD-869: the banner announces yoDEV Mail.
+        mailTag: "New · yoDEV Mail",
+        mailAnonHeadline: "Join yoDEV free and get your own @yodev.dev address.",
+        mailMemberHeadline: "Get your free @yodev.dev address.",
+        mailSub: "Mail and calendar inside Workplace, with AI that drafts replies and turns emails into meetings.",
+        mailAnonCta: "See yoDEV Mail",
+        mailMemberCta: "Get yours",
         tag: "Free for everyone",
         memberTag: "Everything included",
         anonHeadline: "Two apps · One plan · Free — everything included.",
@@ -81,6 +88,13 @@
         splashContinue: "Maybe later — continue to the forum",
       },
       es: {
+        // YOD-869: el banner anuncia yoDEV Mail.
+        mailTag: "Nuevo · yoDEV Mail",
+        mailAnonHeadline: "Únete gratis a yoDEV y obtén tu propia dirección @yodev.dev.",
+        mailMemberHeadline: "Consigue tu dirección @yodev.dev gratis.",
+        mailSub: "Correo y calendario dentro de Workplace, con IA que redacta respuestas y convierte correos en reuniones.",
+        mailAnonCta: "Ver yoDEV Mail",
+        mailMemberCta: "Consigue la tuya",
         tag: "Gratis para todos",
         memberTag: "Todo incluido",
         anonHeadline: "Dos apps · Un plan · Gratis — todo incluido.",
@@ -100,6 +114,13 @@
         splashContinue: "Quizás luego — continuar al foro",
       },
       pt: {
+        // YOD-869: o banner anuncia o yoDEV Mail.
+        mailTag: "Novo · yoDEV Mail",
+        mailAnonHeadline: "Entre no yoDEV grátis e ganhe seu próprio endereço @yodev.dev.",
+        mailMemberHeadline: "Garanta seu endereço @yodev.dev grátis.",
+        mailSub: "E-mail e agenda dentro do Workplace, com IA que redige respostas e transforma e-mails em reuniões.",
+        mailAnonCta: "Ver o yoDEV Mail",
+        mailMemberCta: "Garanta o seu",
         tag: "Grátis para todos",
         memberTag: "Tudo incluído",
         anonHeadline: "Dois apps · Um plano · Grátis — tudo incluído.",
@@ -127,7 +148,12 @@
 
     // ─── localStorage dismissal (anon + member fallback)
 
-    var LS_KEY = "yodev_beta_offer_dismissed_v2"; // YOD-622: new copy, show once more
+    var LS_KEY = "yodev_beta_offer_dismissed_v3"; // YOD-869: yoDEV Mail announcement, show once more (v2: YOD-622)
+    // YOD-869: members' dismissal user field holds this value; an older "1" no longer counts, so the
+    // Mail announcement shows once more to members who closed the old banner.
+    var MEMBER_DISMISSED_VALUE = "mail";
+    // yodev.dev/mail: visitors who aren't signed in land on the homepage Mail section, members get the address steps.
+    var MAIL_URL = "https://yodev.dev/mail";
 
     function isLocallyDismissed() {
       try {
@@ -171,7 +197,7 @@
 
     function persistMemberDismissal(username, fieldId, csrfToken) {
       if (!username || !fieldId) return;
-      var body = "user_fields%5B" + fieldId + "%5D=1";
+      var body = "user_fields%5B" + fieldId + "%5D=" + MEMBER_DISMISSED_VALUE;
       fetch("/u/" + encodeURIComponent(username) + ".json", {
         method: "PUT",
         credentials: "same-origin",
@@ -1245,6 +1271,8 @@
           // every signed-in member is "entitled" — there is no offer left to
           // sell a logged-in user, only "everything is included".
           var isEntitled = isLoggedIn;
+          // YOD-869: a member already in group `mail` has the address; the banner has nothing to offer them.
+          var inMail = isLoggedIn && (currentUser.groups || []).some(function (g) { return g && g.name === "mail"; });
 
           console.log(
             "[yodev-beta-offer] auth state: " +
@@ -1262,7 +1290,7 @@
             var fieldVal =
               currentUser.custom_fields &&
               currentUser.custom_fields[fieldKey];
-            isDismissed = !!fieldVal;
+            isDismissed = fieldVal === MEMBER_DISMISSED_VALUE;
             if (isDismissed) {
               console.log(
                 "[yodev-beta-offer] dismissed (user field " + fieldKey + " = " +
@@ -1413,21 +1441,21 @@
           var panelEl = null;
 
           function showBannerIfDue() {
-            if (isDismissed) return;
+            if (isDismissed || inMail) return;
             // YOD-564: same reasoning as the splash, one notch less severe —
             // the banner does not block the form, but it still re-pitches an
             // offer this visitor accepted a moment ago on the homepage.
             if (midHomepageSignup) return;
             if (!bannerEl) {
+              // YOD-869: the yoDEV Mail announcement (was "Two apps · One plan").
               var bannerParts = {
-                tag: isEntitled ? copy.memberTag : copy.tag,
-                headline: isEntitled ? copy.memberHeadline : copy.anonHeadline,
-                sub: copy.sub,
-                member: isEntitled,
-                cta: isEntitled ? copy.memberCta : copy.anonCta,
-                learnMore: copy.learnMore,
+                tag: copy.mailTag,
+                headline: isLoggedIn ? copy.mailMemberHeadline : copy.mailAnonHeadline,
+                sub: copy.mailSub,
+                member: isLoggedIn,
+                cta: isLoggedIn ? copy.mailMemberCta : copy.mailAnonCta,
               };
-              bannerEl = buildBanner(bannerParts, ctaHref, function () {
+              bannerEl = buildBanner(bannerParts, MAIL_URL, function () {
                 console.log("[yodev-beta-offer] banner dismissed by user");
                 setLocallyDismissed();
                 // Without this, showBannerIfDue() still reads the isDismissed
@@ -1588,8 +1616,8 @@
 
           if (!isLocallyDismissed() && !isAuthPage2 && !isChatRoute()) {
             var bannerEl2 = buildBanner(
-              { tag: copy2.tag, headline: copy2.anonHeadline, sub: copy2.sub, member: false, cta: copy2.anonCta, learnMore: copy2.learnMore },
-              ctaHref2,
+              { tag: copy2.mailTag, headline: copy2.mailAnonHeadline, sub: copy2.mailSub, member: false, cta: copy2.mailAnonCta },
+              MAIL_URL,
               function () {
                 setLocallyDismissed();
                 console.log("[yodev-beta-offer] banner dismissed (fallback mode)");
