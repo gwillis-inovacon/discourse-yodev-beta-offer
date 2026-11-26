@@ -69,6 +69,8 @@
         mailSub: "Mail and calendar inside Workplace, with AI that drafts replies and turns emails into meetings.",
         mailAnonCta: "See yoDEV Mail",
         mailMemberCta: "Get yours",
+        // Shown on one line, separated by bullets (Greg, 2026-11-26).
+        mailBenefits: ["5 GB of storage", "AI: 20 free each month", "PWA app with notifications", "MCP access (coming soon)"],
         tag: "Free for everyone",
         memberTag: "Everything included",
         anonHeadline: "Two apps · One plan · Free — everything included.",
@@ -95,6 +97,8 @@
         mailSub: "Correo y calendario dentro de Workplace, con IA que redacta respuestas y convierte correos en reuniones.",
         mailAnonCta: "Ver yoDEV Mail",
         mailMemberCta: "Consigue la tuya",
+        // Shown on one line, separated by bullets (Greg, 2026-11-26).
+        mailBenefits: ["5 GB de almacenamiento", "IA: 20 gratis cada mes", "App PWA con notificaciones", "Acceso por MCP (próximamente)"],
         tag: "Gratis para todos",
         memberTag: "Todo incluido",
         anonHeadline: "Dos apps · Un plan · Gratis — todo incluido.",
@@ -121,6 +125,8 @@
         mailSub: "E-mail e agenda dentro do Workplace, com IA que redige respostas e transforma e-mails em reuniões.",
         mailAnonCta: "Ver o yoDEV Mail",
         mailMemberCta: "Garanta o seu",
+        // Shown on one line, separated by bullets (Greg, 2026-11-26).
+        mailBenefits: ["5 GB de armazenamento", "IA: 20 grátis por mês", "App PWA com notificações", "Acesso via MCP (em breve)"],
         tag: "Grátis para todos",
         memberTag: "Tudo incluído",
         anonHeadline: "Dois apps · Um plano · Grátis — tudo incluído.",
@@ -311,6 +317,13 @@
 
       content.appendChild(lead);
       content.appendChild(sub);
+      // YOD-869: extra benefits on ONE line, separated by bullets, so the card stays short.
+      if (parts.benefits && parts.benefits.length) {
+        var benefits = document.createElement("p");
+        benefits.className = "yodev-beta-banner__benefits";
+        benefits.textContent = parts.benefits.join(" \u00b7 ");
+        content.appendChild(benefits);
+      }
       content.appendChild(ctas);
 
       banner.appendChild(dismiss);
@@ -358,6 +371,8 @@
     //   titleA/plus/titleB           home.hero.titleA / plus / titleB
     //   heroSub                      home.hero.subtitle
     //   planLine1 / planLine2        home.hero.planLine1 / planLine2
+    //   mailBadge / mailCta          home.mailPill.badge / cta — YOD-869
+    //   mailTitle / mailLine         home.mail.title / subtitle — YOD-869
     //   wpLead / wpWords / wpSub     home.workplace.marqueeTitleLead / marqueeWords / marqueeSub
 //   build*                       home.workplace.build.* (eyebrow, title, sub, claude, vscode,
     //                                github, gmail, linear, trademarks) — YOD-639
@@ -379,6 +394,11 @@
         "heroSub": "Built for inspired devs and businesses who deliver.",
         "planLine1": "Two Apps · One Plan · Free",
         "planLine2": "Everything Included",
+        "mailBadge": "New",
+        "mailName": "yoDEV Mail",
+        "mailTitle": "Your @yodev.dev address, inside Workplace.",
+        "mailLine": "Mail and calendar next to your documents, with AI that drafts your replies and turns emails into meetings. Free for yoDEV members.",
+        "mailCta": "Get yours",
         "wpLead": "One workspace where businesses and devs:",
         "wpWords": [
           "Plan",
@@ -464,6 +484,11 @@
         "heroSub": "Creado para devs y empresas que inspiran y entregan.",
         "planLine1": "Dos apps · Un plan · Gratis",
         "planLine2": "Todo incluido",
+        "mailBadge": "Nuevo",
+        "mailName": "yoDEV Mail",
+        "mailTitle": "Tu dirección @yodev.dev, dentro de Workplace.",
+        "mailLine": "Correo y calendario junto a tus documentos, con una IA que redacta tus respuestas y convierte correos en reuniones. Gratis para miembros de yoDEV.",
+        "mailCta": "Consigue la tuya",
         "wpLead": "Un espacio de trabajo donde empresas y devs:",
         "wpWords": [
           "Planifican",
@@ -549,6 +574,11 @@
         "heroSub": "Criado para devs e empresas inspirados que entregam resultados.",
         "planLine1": "Dois apps · Um plano · Grátis",
         "planLine2": "Tudo incluído",
+        "mailBadge": "Novo",
+        "mailName": "yoDEV Mail",
+        "mailTitle": "Seu endereço @yodev.dev, dentro do Workplace.",
+        "mailLine": "E-mail e agenda ao lado dos seus documentos, com uma IA que redige suas respostas e transforma e-mails em reuniões. Grátis para membros do yoDEV.",
+        "mailCta": "Garanta o seu",
         "wpLead": "Um espaço de trabalho onde empresas e devs:",
         "wpWords": [
           "Planejam",
@@ -1033,7 +1063,27 @@
     }
 
     // links: { cta, learn, worx } — resolved by init() from the settings.
-    function buildSplash(copy, isEntitled, links, onDismiss) {
+    // ── 0. yoDEV Mail announcement (YOD-869) — above the hero, like the old
+    // Decisions panel (YOD-662/738): badge, name, title, one line, CTA. Same tab to
+    // yodev.dev/mail (visitors land on the homepage Mail section, members on the
+    // address steps), so the click dismisses the splash like the other CTAs.
+    function buildMailFeature(home, onDismiss) {
+      var a = el("a", "mailfeature");
+      a.href = MAIL_URL;
+      a.addEventListener("click", onDismiss, { once: true });
+      var text = el("div", "mailfeature-text");
+      var head = el("div", "mailfeature-head");
+      head.appendChild(el("span", "mailfeature-badge", home.mailBadge));
+      head.appendChild(el("span", "mailfeature-name", home.mailName));
+      text.appendChild(head);
+      text.appendChild(el("p", "mailfeature-title", home.mailTitle));
+      text.appendChild(el("p", "mailfeature-line", home.mailLine));
+      a.appendChild(text);
+      a.appendChild(el("span", "mailfeature-cta", home.mailCta + " \u2192"));
+      return a;
+    }
+
+    function buildSplash(copy, isEntitled, links, onDismiss, inMail) {
       var home = SPLASH_HOME[getLocale()] || SPLASH_HOME.es;
 
       var overlay = document.createElement("div");
@@ -1062,6 +1112,8 @@
       function add(node) { content.appendChild(node); reveals.push(node); }
 
       // YOD-738: the yoDEV Decisions panel (YOD-662) that opened the splash is gone.
+      // YOD-869: yoDEV Mail opens it now, except for members who already have an address.
+      if (!inMail) add(buildMailFeature(home, onDismiss));
       add(buildHeader(home));
       add(buildCtaRow(copy, isEntitled, links, onDismiss));
       add(buildWorkplaceRow(home));
@@ -1454,6 +1506,7 @@
                 sub: copy.mailSub,
                 member: isLoggedIn,
                 cta: isLoggedIn ? copy.mailMemberCta : copy.mailAnonCta,
+                benefits: copy.mailBenefits,
               };
               bannerEl = buildBanner(bannerParts, MAIL_URL, function () {
                 console.log("[yodev-beta-offer] banner dismissed by user");
@@ -1559,7 +1612,7 @@
                 learn: ctaHref,
                 worx: s.marketplaceUrl || WORX_URL,
               };
-              var splashEl = buildSplash(copy, isEntitled, splashLinks, dismissSplash);
+              var splashEl = buildSplash(copy, isEntitled, splashLinks, dismissSplash, inMail);
               document.addEventListener("keydown", onSplashKey);
               insertSplash(splashEl);
             }
@@ -1616,7 +1669,7 @@
 
           if (!isLocallyDismissed() && !isAuthPage2 && !isChatRoute()) {
             var bannerEl2 = buildBanner(
-              { tag: copy2.mailTag, headline: copy2.mailAnonHeadline, sub: copy2.mailSub, member: false, cta: copy2.mailAnonCta },
+              { tag: copy2.mailTag, headline: copy2.mailAnonHeadline, sub: copy2.mailSub, member: false, cta: copy2.mailAnonCta, benefits: copy2.mailBenefits },
               MAIL_URL,
               function () {
                 setLocallyDismissed();
