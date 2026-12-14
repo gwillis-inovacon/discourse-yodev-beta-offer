@@ -160,6 +160,9 @@
     var MEMBER_DISMISSED_VALUE = "mail";
     // yodev.dev/mail: visitors who aren't signed in land on the homepage Mail section, members get the address steps.
     var MAIL_URL = "https://yodev.dev/mail";
+    // YOD-888: /mail only knows the yodev.dev session, so a member logged in only to the forum got the visitor
+    // section. This signs them in through the forum session first, then opens the address steps.
+    var MAIL_MEMBER_URL = "https://yodev.dev/api/auth/start?return=%2Fmail";
 
     function isLocallyDismissed() {
       try {
@@ -1048,14 +1051,14 @@
       return banner;
     }
 
-    // links: { cta, learn, worx } — resolved by init() from the settings.
+    // links: { cta, learn, worx, mail } — resolved by init() from the settings.
     // ── 0. yoDEV Mail announcement (YOD-869) — above the hero, like the old
     // Decisions panel (YOD-662/738): badge, name, title, one line, CTA. Same tab to
     // yodev.dev/mail (visitors land on the homepage Mail section, members on the
     // address steps), so the click dismisses the splash like the other CTAs.
-    function buildMailFeature(home, onDismiss) {
+    function buildMailFeature(home, href, onDismiss) {
       var a = el("a", "mailfeature");
-      a.href = MAIL_URL;
+      a.href = href;
       a.addEventListener("click", onDismiss, { once: true });
       var text = el("div", "mailfeature-text");
       var head = el("div", "mailfeature-head");
@@ -1099,7 +1102,7 @@
 
       // YOD-738: the yoDEV Decisions panel (YOD-662) that opened the splash is gone.
       // YOD-869: yoDEV Mail opens it now, except for members who already have an address.
-      if (!inMail) add(buildMailFeature(home, onDismiss));
+      if (!inMail) add(buildMailFeature(home, links.mail, onDismiss));
       add(buildHeader(home));
       add(buildCtaRow(copy, isEntitled, links, onDismiss));
       add(buildWorkplaceRow(home));
@@ -1311,6 +1314,7 @@
           var isEntitled = isLoggedIn;
           // YOD-869: a member already in group `mail` has the address; the banner has nothing to offer them.
           var inMail = isLoggedIn && (currentUser.groups || []).some(function (g) { return g && g.name === "mail"; });
+          var mailHref = isLoggedIn ? MAIL_MEMBER_URL : MAIL_URL;
 
           console.log(
             "[yodev-beta-offer] auth state: " +
@@ -1494,7 +1498,7 @@
                 cta: isLoggedIn ? copy.mailMemberCta : copy.mailAnonCta,
                 benefits: copy.mailBenefits,
               };
-              bannerEl = buildBanner(bannerParts, MAIL_URL, function () {
+              bannerEl = buildBanner(bannerParts, mailHref, function () {
                 console.log("[yodev-beta-offer] banner dismissed by user");
                 setLocallyDismissed();
                 // Without this, showBannerIfDue() still reads the isDismissed
@@ -1597,6 +1601,7 @@
                 cta: ctaHref,
                 learn: ctaHref,
                 worx: s.marketplaceUrl || WORX_URL,
+                mail: mailHref,
               };
               var splashEl = buildSplash(copy, isEntitled, splashLinks, dismissSplash, inMail);
               document.addEventListener("keydown", onSplashKey);
