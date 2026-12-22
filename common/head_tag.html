@@ -70,7 +70,7 @@
         mailAnonCta: "See yoDEV Mail",
         mailMemberCta: "Get yours",
         // Shown on one line, separated by bullets (Greg, 2026-11-26).
-        mailBenefits: ["5 GB of storage", "AI: 20 free each month", "PWA app with notifications", "MCP access for your AI agent"],
+        mailBenefits: ["Webmail in any browser", "5 GB of storage", "AI: 20 free each month", "PWA app with notifications", "MCP access for your AI agent"],
         tag: "Free for everyone",
         memberTag: "Everything included",
         anonHeadline: "Two apps · One plan · Free — everything included.",
@@ -98,7 +98,7 @@
         mailAnonCta: "Ver yoDEV Mail",
         mailMemberCta: "Consigue la tuya",
         // Shown on one line, separated by bullets (Greg, 2026-11-26).
-        mailBenefits: ["5 GB de almacenamiento", "IA: 20 gratis cada mes", "App PWA con notificaciones", "Acceso por MCP para tu agente de IA"],
+        mailBenefits: ["Webmail en cualquier navegador", "5 GB de almacenamiento", "IA: 20 gratis cada mes", "App PWA con notificaciones", "Acceso por MCP para tu agente de IA"],
         tag: "Gratis para todos",
         memberTag: "Todo incluido",
         anonHeadline: "Dos apps · Un plan · Gratis — todo incluido.",
@@ -126,7 +126,7 @@
         mailAnonCta: "Ver o yoDEV Mail",
         mailMemberCta: "Garanta o seu",
         // Shown on one line, separated by bullets (Greg, 2026-11-26).
-        mailBenefits: ["5 GB de armazenamento", "IA: 20 grátis por mês", "App PWA com notificações", "Acesso via MCP para seu agente de IA"],
+        mailBenefits: ["Webmail em qualquer navegador", "5 GB de armazenamento", "IA: 20 grátis por mês", "App PWA com notificações", "Acesso via MCP para seu agente de IA"],
         tag: "Grátis para todos",
         memberTag: "Tudo incluído",
         anonHeadline: "Dois apps · Um plano · Grátis — tudo incluído.",
@@ -382,8 +382,9 @@
     //   priceTitle / priceSub        pricing.title / pricing.subtitle
     //   planName/planTagline/planCta pricing.planName / planTagline / cta
     //   openApp                      pricing.openApp ("{app}" is replaced)
-    //   groups[].section             pricing.sections.workplace / devMarketplace / empMarketplace
-    //   groups[].rows                pricing.limits.* and pricing.features.*, in Pricing.tsx order
+    //   groups[].section             pricing.sections.workplace / mail / devMarketplace / empMarketplace
+    //   groups[].rows                pricing.limits.* and pricing.features.*, in Pricing.tsx order;
+    //                                yoDEV Mail: mailName.benefits.* — YOD-896
     //   paymentNote                  footer.paymentDisclaimer (what the "*" refers to)
     var SPLASH_HOME = {
       "en": {
@@ -396,7 +397,7 @@
         "mailBadge": "New",
         "mailName": "yoDEV Mail",
         "mailTitle": "Your @yodev.dev address, inside Workplace.",
-        "mailLine": "Mail and calendar next to your documents, with AI that drafts your replies and turns emails into meetings. Free for yoDEV members.",
+        "mailLine": "Mail and calendar next to your documents in Workplace, or in webmail from any browser, with AI that drafts your replies and turns emails into meetings. Free for yoDEV members.",
         "mailCta": "Get yours",
         "wpLead": "One workspace where businesses and devs:",
         "wpWords": [
@@ -421,9 +422,9 @@
         "worxSub": "Contracts, milestones, invoicing, and disbursements* — one management platform.",
         "worxCta": "Start on worX",
         "priceTitle": "One plan. Everything included.",
-        "priceSub": "Workplace for collaboration and documentation. worX for contracts, milestones, and disbursements*. Every feature, on every account, free.",
+        "priceSub": "Workplace for collaboration and documentation. worX for contracts, milestones, and disbursements*. yoDEV Mail for your @yodev.dev address. Every feature, on every account, free.",
         "planName": "Free",
-        "planTagline": "Everything in Workplace and worX. No card, no subscription.",
+        "planTagline": "Everything in Workplace, worX and yoDEV Mail. No card, no subscription.",
         "planCta": "Create your free account",
         "openApp": "Open {app}",
         "groups": [
@@ -440,6 +441,18 @@
               "Issue tracking with Linear",
               "Project templates",
               "Real-time collaboration"
+            ]
+          },
+          {
+            "section": "yoDEV Mail",
+            "rows": [
+              "A professional address: you@yodev.dev",
+              "Built into Workplace: your mail and calendar next to your documents",
+              "Webmail included: open your mail in any browser, with or without Workplace",
+              "5 GB of storage",
+              "AI that drafts replies and turns emails into meetings: 20 free each month",
+              "PWA app for mobile and desktop, with notifications",
+              "MCP access: connect your own AI agent"
             ]
           },
           {
@@ -483,7 +496,7 @@
         "mailBadge": "Nuevo",
         "mailName": "yoDEV Mail",
         "mailTitle": "Tu dirección @yodev.dev, dentro de Workplace.",
-        "mailLine": "Correo y calendario junto a tus documentos, con una IA que redacta tus respuestas y convierte correos en reuniones. Gratis para miembros de yoDEV.",
+        "mailLine": "Correo y calendario junto a tus documentos en Workplace, o en el webmail desde cualquier navegador, con una IA que redacta tus respuestas y convierte correos en reuniones. Gratis para miembros de yoDEV.",
         "mailCta": "Consigue la tuya",
         "wpLead": "Un espacio de trabajo donde empresas y devs:",
         "wpWords": [
@@ -508,9 +521,9 @@
         "worxSub": "Contratos, hitos, facturación y desembolsos* — una sola plataforma de administración.",
         "worxCta": "Empieza en worX",
         "priceTitle": "Un plan. Todo incluido.",
-        "priceSub": "Workplace para colaboración y documentación. worX para contratos, hitos y desembolsos*. Todas las funciones, en todas las cuentas, gratis.",
+        "priceSub": "Workplace para colaboración y documentación. worX para contratos, hitos y desembolsos*. yoDEV Mail para tu dirección @yodev.dev. Todas las funciones, en todas las cuentas, gratis.",
         "planName": "Gratis",
-        "planTagline": "Todo Workplace y worX. Sin tarjeta, sin suscripción.",
+        "planTagline": "Todo Workplace, worX y yoDEV Mail. Sin tarjeta, sin suscripción.",
         "planCta": "Crea tu cuenta gratis",
         "openApp": "Abrir {app}",
         "groups": [
@@ -527,6 +540,18 @@
               "Seguimiento de incidencias con Linear",
               "Plantillas de proyecto",
               "Colaboración en tiempo real"
+            ]
+          },
+          {
+            "section": "yoDEV Mail",
+            "rows": [
+              "Una dirección profesional: tu@yodev.dev",
+              "Integrado en Workplace: tu correo y tu calendario junto a tus documentos",
+              "Webmail incluido: abre tu correo en cualquier navegador, con o sin Workplace",
+              "5 GB de almacenamiento",
+              "IA que redacta respuestas y convierte correos en reuniones: 20 gratis cada mes",
+              "App PWA para móvil y escritorio, con notificaciones",
+              "Acceso por MCP: conecta tu propio agente de IA"
             ]
           },
           {
@@ -570,7 +595,7 @@
         "mailBadge": "Novo",
         "mailName": "yoDEV Mail",
         "mailTitle": "Seu endereço @yodev.dev, dentro do Workplace.",
-        "mailLine": "E-mail e agenda ao lado dos seus documentos, com uma IA que redige suas respostas e transforma e-mails em reuniões. Grátis para membros do yoDEV.",
+        "mailLine": "E-mail e agenda ao lado dos seus documentos no Workplace, ou no webmail em qualquer navegador, com uma IA que redige suas respostas e transforma e-mails em reuniões. Grátis para membros do yoDEV.",
         "mailCta": "Garanta o seu",
         "wpLead": "Um espaço de trabalho onde empresas e devs:",
         "wpWords": [
@@ -595,9 +620,9 @@
         "worxSub": "Contratos, marcos, faturamento e desembolsos* — uma plataforma de administração.",
         "worxCta": "Comece no worX",
         "priceTitle": "Um plano. Tudo incluído.",
-        "priceSub": "Workplace para colaboração e documentação. worX para contratos, marcos e desembolsos*. Todos os recursos, em todas as contas, grátis.",
+        "priceSub": "Workplace para colaboração e documentação. worX para contratos, marcos e desembolsos*. yoDEV Mail para seu endereço @yodev.dev. Todos os recursos, em todas as contas, grátis.",
         "planName": "Grátis",
-        "planTagline": "Tudo do Workplace e do worX. Sem cartão, sem assinatura.",
+        "planTagline": "Tudo do Workplace, do worX e do yoDEV Mail. Sem cartão, sem assinatura.",
         "planCta": "Crie sua conta grátis",
         "openApp": "Abrir o {app}",
         "groups": [
@@ -614,6 +639,18 @@
               "Acompanhamento de issues com Linear",
               "Templates de projeto",
               "Colaboração em tempo real"
+            ]
+          },
+          {
+            "section": "yoDEV Mail",
+            "rows": [
+              "Um endereço profissional: voce@yodev.dev",
+              "Integrado ao Workplace: seu e-mail e sua agenda ao lado dos seus documentos",
+              "Webmail incluído: abra seu e-mail em qualquer navegador, com ou sem o Workplace",
+              "5 GB de armazenamento",
+              "IA que redige respostas e transforma e-mails em reuniões: 20 grátis por mês",
+              "App PWA para celular e desktop, com notificações",
+              "Acesso via MCP: conecte seu próprio agente de IA"
             ]
           },
           {

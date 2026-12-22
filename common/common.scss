@@ -986,15 +986,14 @@ $ys-font: "Inter", "Inter Variable", "SF Pro Display", -apple-system, system-ui,
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)); // YOD-896: four groups, 2 by 2
   }
 
   &__plan-col {
     padding: 24px 32px;
 
-    & + & {
-      border-left: 1px solid $ys-border-subtle;
-    }
+    &:nth-child(even) { border-left: 1px solid $ys-border-subtle; }
+    &:nth-child(n + 3) { border-top: 1px solid $ys-border-subtle; }
   }
 
   &__plan-section {
@@ -1141,10 +1140,8 @@ $ys-font: "Inter", "Inter Variable", "SF Pro Display", -apple-system, system-ui,
     &__plan-col {
       padding: 22px 20px;
 
-      & + & {
-        border-left: none;
-        border-top: 1px solid $ys-border-subtle;
-      }
+      &:nth-child(even) { border-left: none; }
+      &:nth-child(n + 2) { border-top: 1px solid $ys-border-subtle; }
     }
 
     &__banner {
